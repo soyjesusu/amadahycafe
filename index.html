@@ -93,6 +93,27 @@ footer .erp:hover{background:var(--oro);color:var(--ink)}
 .badge{background:#e3f1e8;border-left:3px solid var(--bosque);border-radius:4px;padding:4px 8px;font-size:13px;font-weight:500}
 @media(max-width:760px){.hero{min-height:0;padding:44px 0}.hero::before{background:rgba(28,43,36,.74)}.alt button{grid-template-columns:130px 1fr;font-size:14px}.tabs input{margin-left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){aside{transition:none}html{scroll-behavior:auto}}
+
+/* ====== Columna lateral y banner publicitario ====== */
+.tienda{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.tienda .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.ad-col{position:sticky;top:76px;margin-top:28px}
+.ad-slot{width:100%;max-width:300px;font-family:Arial,Roboto,sans-serif}
+.ad-card{display:block;background:#fff;border:1px solid #dadce0;border-radius:8px;padding:14px 16px 16px;text-decoration:none;color:#202124;transition:box-shadow .15s}
+.ad-card:hover{box-shadow:0 1px 6px rgba(32,33,36,.28)}
+.ad-top{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.3;color:#3c4043;margin-bottom:8px}
+.ad-tag{font-weight:700;color:#202124}
+.ad-url{color:#188038;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-title{display:block;font-size:19px;line-height:1.25;color:#1a0dab;margin:0 0 8px;font-weight:400}
+.ad-card:hover .ad-title{text-decoration:underline}
+.ad-desc{font-size:14px;line-height:1.5;color:#4d5156;margin:0 0 10px}
+.ad-list{list-style:none;margin:0 0 14px;padding:0;font-size:14px;color:#4d5156}
+.ad-list li{padding:2px 0}
+.ad-list li::before{content:"\2713 ";color:#188038;font-weight:700}
+.ad-btn{display:block;text-align:center;background:#1a73e8;color:#fff;font-weight:700;font-size:14px;padding:10px 14px;border-radius:4px}
+.ad-card:hover .ad-btn{background:#1765cc}
+.ad-note{font-size:11px;color:#70757a;text-align:right;margin-top:4px}
+@media(max-width:960px){.tienda{grid-template-columns:minmax(0,1fr)}.ad-col{position:static;margin:0 0 40px}.ad-slot{max-width:420px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -118,10 +139,33 @@ footer .erp:hover{background:var(--oro);color:var(--ink)}
   </div>
 </div></section>
 
-<main class="wrap" id="catalogo">
-  <div class="tabs" id="tabs"></div>
-  <div class="note" id="note" hidden></div>
-  <div class="grid" id="grid"></div>
+<main class="wrap tienda" id="catalogo">
+  <div class="tienda-main">
+    <div class="tabs" id="tabs"></div>
+    <div class="note" id="note" hidden></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- Columna lateral: banner publicitario JVJ Services -->
+  <div class="ad-col" role="complementary" aria-label="Publicidad">
+    <div class="ad-slot">
+      <a class="ad-card" href="https://www.jvjservices.link" target="_blank" rel="sponsored noopener">
+        <div class="ad-top">
+          <span class="ad-tag">Anuncio</span><span>·</span>
+          <span class="ad-url">www.jvjservices.link</span>
+        </div>
+        <span class="ad-title">Páginas web, landing pages y anuncios en Meta Ads</span>
+        <p class="ad-desc">Lleva tu negocio al mundo digital con una web profesional y campañas que atraen clientes.</p>
+        <ul class="ad-list">
+          <li>Sitios web a tu medida</li>
+          <li>Landing pages que convierten</li>
+          <li>Anuncios en Facebook e Instagram</li>
+        </ul>
+        <span class="ad-btn">Cotiza sin compromiso</span>
+      </a>
+      <div class="ad-note">Publicidad</div>
+    </div>
+  </div>
 </main>
 
 <footer><div class="wrap">
