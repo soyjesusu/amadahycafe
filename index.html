@@ -72,6 +72,7 @@ aside header{position:sticky;top:0;z-index:2;background:var(--ink)}
 form{padding:14px 18px calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--linea);display:grid;gap:8px;background:var(--niebla)}
 form input,form select,form textarea{width:100%;border:1px solid var(--linea);border-radius:6px;padding:8px;background:#fff}
 .tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.deliv{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;margin:2px 0}.deliv input{width:auto;height:20px;width:20px;accent-color:#1f9d55}
 .send{background:#1f9d55;color:#fff;border:0;border-radius:99px;padding:12px;font-weight:700}
 .msg{padding:14px 18px;background:#e3f1e8;font-weight:500}
 .shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none}
@@ -140,6 +141,7 @@ footer .erp:hover{background:var(--oro);color:var(--ink)}
     <input name="nombre" placeholder="Nombre y apellido" required autocomplete="name">
     <input name="tel" placeholder="Teléfono / WhatsApp" required autocomplete="tel" inputmode="tel">
     <textarea name="dir" rows="2" placeholder="Dirección de entrega o “retiro en tienda”" required></textarea>
+    <label class="deliv"><input type="checkbox" name="delivery" value="SÍ"> DESEA DELIVERY</label>
     <select name="pago" required>
       <option value="">Forma de pago</option>
       <option>Pago móvil</option><option>Zelle</option><option>Transferencia</option><option>Efectivo USD</option><option>Cashea</option>
@@ -329,10 +331,10 @@ $("#f").addEventListener("submit",async e=>{
   e.preventDefault();
   const d=Object.fromEntries(new FormData(e.target));
   const R=calc(),total=R.total;
-  const o={numero:"AM-"+Date.now().toString(36).toUpperCase(),estado:"pendiente",vendedor:VEND||"",subtotal:R.sub,descuento:R.dsc,descuentoEn:R.oks(),cliente:{nombre:d.nombre,telefono:d.tel,direccion:d.dir},pago:d.pago,total,
+  const o={numero:"AM-"+Date.now().toString(36).toUpperCase(),estado:"pendiente",vendedor:VEND||"",subtotal:R.sub,descuento:R.dsc,descuentoEn:R.oks(),cliente:{nombre:d.nombre,telefono:d.tel,direccion:d.dir},pago:d.pago,delivery:!!d.delivery,total,
     items:cart.map(c=>({producto:c.n,opcion:c.v,cantidad:c.q,unidad:c.u||"u",precio:c.p}))};
   await guardar(o);
-  const txt=`Pedido ${o.numero}${VEND?" · Vendedor: "+VEND:""}\n`+cart.map(c=>`• ${c.q}${c.u?" "+c.u:" x"} ${c.n}${c.v?" ("+c.v+")":""} – ${money(c.p*c.q)}`).join("\n")+"\n\n"+(R.dsc?`Subtotal: ${money(R.sub)}\nDescuento por volumen (${R.oks().join(", ")}): -${money(R.dsc)}\n`:"")+`Total: ${money(total)}\nPago: ${d.pago}${d.pago==="Cashea"?" (enviar link de pago de Cashea por este WhatsApp)":""}\nNombre: ${d.nombre}\nTeléfono: ${d.tel}\nEntrega: ${d.dir}`;
+  const txt=`Pedido ${o.numero}${VEND?" · Vendedor: "+VEND:""}\n`+cart.map(c=>`• ${c.q}${c.u?" "+c.u:" x"} ${c.n}${c.v?" ("+c.v+")":""} – ${money(c.p*c.q)}`).join("\n")+"\n\n"+(R.dsc?`Subtotal: ${money(R.sub)}\nDescuento por volumen (${R.oks().join(", ")}): -${money(R.dsc)}\n`:"")+`Total: ${money(total)}\nPago: ${d.pago}${d.pago==="Cashea"?" (enviar link de pago de Cashea por este WhatsApp)":""}\nNombre: ${d.nombre}\nTeléfono: ${d.tel}\nDelivery: ${d.delivery?"SÍ":"NO"}\nEntrega: ${d.dir}`;
   window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(txt)}`,"_blank");
   cart=[];drawCart();e.target.reset();$("#casheaNote").hidden=true;
   const m=$("#done");m.hidden=false;m.textContent=`Pedido ${o.numero} listo. Si WhatsApp no se abrió, escríbenos al +${CFG.whatsapp} con ese número.`+(d.pago==="Cashea"?" Espera a que te enviemos el link de pago de Cashea a tu WhatsApp.":"");
